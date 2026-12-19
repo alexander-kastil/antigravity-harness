@@ -2,9 +2,13 @@
   "name": "antigravity-harness",
   "displayName": "Antigravity Harness",
   "description": "See and shape the instructions, rules, skills, hooks and MCP servers that Google Antigravity (agy) loads, in one panel.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "integrations-at",
   "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alexander-kastil/antigravity-harness.git"
+  },
   "icon": "media/icon.png",
   "galleryBanner": {
     "color": "#1F1E1D",

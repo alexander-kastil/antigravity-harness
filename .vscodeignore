@@ -26,3 +26,4 @@ scripts/**
 assets/films/**
 plugins/**
 .claude-plugin/**
+azure-pipelines.yml
