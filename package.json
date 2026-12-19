@@ -2,7 +2,7 @@
   "name": "antigravity-harness",
   "displayName": "Antigravity Harness",
   "description": "See and shape the instructions, rules, skills, hooks and MCP servers that Google Antigravity (agy) loads, in one panel.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "integrations-at",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
