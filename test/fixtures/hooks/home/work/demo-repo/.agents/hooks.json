@@ -1,0 +1,12 @@
+{
+  "repo-format": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          { "type": "command", "command": "./scripts/format.sh" },
+          { "type": "command", "command": "./scripts/notify.sh", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "plugins": {
+    "swarm": {
+      "enabled": true
+    },
+    "quiet-tools": {
+      "enabled": false
+    }
+  }
+}

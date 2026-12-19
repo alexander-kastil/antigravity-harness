@@ -1,0 +1,7 @@
+{
+  "plugin-stop": {
+    "Stop": [
+      { "command": "./hooks/stop-check.sh", "timeout": 15 }
+    ]
+  }
+}

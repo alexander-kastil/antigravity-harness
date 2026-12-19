@@ -1,0 +1,18 @@
+{
+  // Synthetic fixture: no real server, path or credential.
+  "mcpServers": {
+    "sqlite-helper": {
+      "command": "example-sqlite-server",
+      "args": ["/fixture/data/example.db"],
+      "env": {
+        "EXAMPLE_READONLY": "true"
+      },
+    },
+    "remote-service": {
+      "url": "https://mcp.example.test/mcp"
+    },
+    "legacy-remote": {
+      "serverUrl": "https://legacy.example.test/mcp"
+    }
+  }
+}

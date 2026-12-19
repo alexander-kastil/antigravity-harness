@@ -1,0 +1,7 @@
+{
+  "builtin-session": {
+    "SessionStart": [
+      { "command": "./session/welcome.sh" }
+    ]
+  }
+}

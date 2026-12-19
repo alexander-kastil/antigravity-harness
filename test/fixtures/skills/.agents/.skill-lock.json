@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "skills": {
+    "demo-global": {
+      "source": "example-owner/demo-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/example-owner/demo-skills.git",
+      "skillPath": "skills/demo-global/SKILL.md",
+      "skillFolderHash": "0123456789abcdef0123456789abcdef01234567",
+      "installedAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  }
+}

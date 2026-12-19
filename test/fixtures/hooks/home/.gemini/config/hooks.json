@@ -1,0 +1,33 @@
+// Synthetic global hooks for the unit tests. JSONC: comments and trailing commas are allowed.
+{
+  "lint-checker": {
+    "PostToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/lint.sh",
+            "timeout": 10,
+          },
+        ],
+      },
+    ],
+  },
+  "safety-gate": {
+    "enabled": false,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          { "command": "./scripts/safety-check.sh" },
+        ],
+      },
+    ],
+  },
+  "reminder": {
+    "PreInvocation": [
+      { "type": "command", "command": "./scripts/reminder.sh" },
+    ],
+  },
+}

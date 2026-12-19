@@ -1,0 +1,6 @@
+// Fixture plugin: JSONC with a comment and a trailing comma.
+{
+  "name": "Team Kit",
+  "description": "Fixture reviewer agents.", // trailing comment
+  "disabled": true,
+}

@@ -1,0 +1,302 @@
+{
+  "name": "antigravity-harness",
+  "displayName": "Antigravity Harness",
+  "description": "See and shape the instructions, rules, skills, hooks and MCP servers that Google Antigravity (agy) loads, in one panel.",
+  "version": "0.1.0",
+  "publisher": "integrations-at",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1F1E1D",
+    "theme": "dark"
+  },
+  "author": {
+    "name": "Alexander Kastil",
+    "email": "alexander.kastil@integrations.at",
+    "url": "https://integrations.at/"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "AI",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "antigravity",
+    "agy",
+    "gemini",
+    "harness",
+    "rules",
+    "skills",
+    "hooks",
+    "mcp"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "configurationDefaults": {
+      "terminal.integrated.commandsToSkipShell": [
+        "antigravityHarness.newAgyTerminal",
+        "antigravityHarness.openAgyHere",
+        "antigravityHarness.open"
+      ]
+    },
+    "configuration": [
+      {
+        "title": "Terminals",
+        "order": 1,
+        "properties": {
+          "antigravityHarness.terminal.location": {
+            "type": "string",
+            "enum": [
+              "editor",
+              "panel"
+            ],
+            "enumDescriptions": [
+              "Open the terminals Antigravity Harness starts in the editor area.",
+              "Open the terminals Antigravity Harness starts in the bottom panel."
+            ],
+            "default": "editor",
+            "description": "Where the terminals Antigravity Harness starts open.",
+            "order": 1
+          },
+          "antigravityHarness.terminal.openToSide": {
+            "type": "boolean",
+            "default": true,
+            "description": "Open a terminal beside the open files instead of in their group. Applies when the location is the editor area.",
+            "order": 2
+          },
+          "antigravityHarness.terminal.command": {
+            "type": "string",
+            "default": "agy",
+            "order": 3,
+            "markdownDescription": "The command that starts agy in every terminal Antigravity Harness opens, for example `agy` or a full path. Empty means `agy`."
+          },
+          "antigravityHarness.terminal.args": {
+            "type": "string",
+            "default": "",
+            "order": 4,
+            "markdownDescription": "Extra arguments added right after the command when an interactive agy session starts."
+          }
+        }
+      },
+      {
+        "title": "Lists",
+        "order": 2,
+        "properties": {
+          "antigravityHarness.lists.sessions": {
+            "type": "number",
+            "default": 10,
+            "minimum": 1,
+            "description": "How many sessions a list shows before its show all control."
+          },
+          "antigravityHarness.lists.recentRepos": {
+            "type": "number",
+            "default": 10,
+            "minimum": 1,
+            "description": "How many repositories a list shows before its show all control."
+          }
+        }
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "antigravityHarness",
+          "title": "Antigravity Harness",
+          "icon": "media/harness.svg"
+        }
+      ]
+    },
+    "views": {
+      "antigravityHarness": [
+        {
+          "id": "antigravityHarness.tree",
+          "name": "Antigravity Harness",
+          "icon": "media/harness.svg",
+          "contextualTitle": "Antigravity Harness"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "antigravityHarness.open",
+        "title": "Open Antigravity Harness",
+        "category": "Antigravity Harness",
+        "icon": "$(layout-sidebar-left)"
+      },
+      {
+        "command": "antigravityHarness.refresh",
+        "title": "Refresh",
+        "category": "Antigravity Harness",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "antigravityHarness.new",
+        "title": "New...",
+        "category": "Antigravity Harness",
+        "icon": "$(add)"
+      },
+      {
+        "command": "antigravityHarness.rename",
+        "title": "Rename...",
+        "category": "Antigravity Harness",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "antigravityHarness.duplicate",
+        "title": "Duplicate...",
+        "category": "Antigravity Harness",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "antigravityHarness.compare",
+        "title": "Compare with Copy...",
+        "category": "Antigravity Harness",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "antigravityHarness.delete",
+        "title": "Delete",
+        "category": "Antigravity Harness",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "antigravityHarness.reveal",
+        "title": "Reveal in File Explorer",
+        "category": "Antigravity Harness",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "antigravityHarness.openAgyHere",
+        "title": "Open agy Here",
+        "category": "Antigravity Harness",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "antigravityHarness.newAgyTerminal",
+        "title": "New agy Terminal",
+        "category": "Antigravity Harness",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "antigravityHarness.addSkillFromUrl",
+        "title": "Add Skill from URL...",
+        "category": "Antigravity Harness",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "antigravityHarness.updateSkills",
+        "title": "Update Skills",
+        "category": "Antigravity Harness",
+        "icon": "$(sync)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "antigravityHarness.refresh",
+          "when": "view == antigravityHarness.tree",
+          "group": "navigation"
+        },
+        {
+          "command": "antigravityHarness.open",
+          "when": "view == antigravityHarness.tree",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "antigravityHarness.new",
+          "when": "view == antigravityHarness.tree && viewItem == category.creatable",
+          "group": "inline"
+        },
+        {
+          "command": "antigravityHarness.open",
+          "when": "view == antigravityHarness.tree && viewItem =~ /^asset\\./",
+          "group": "navigation"
+        },
+        {
+          "command": "antigravityHarness.rename",
+          "when": "view == antigravityHarness.tree && viewItem =~ /^asset\\./",
+          "group": "1_modification"
+        },
+        {
+          "command": "antigravityHarness.duplicate",
+          "when": "view == antigravityHarness.tree && viewItem =~ /^asset\\./",
+          "group": "1_modification"
+        },
+        {
+          "command": "antigravityHarness.compare",
+          "when": "view == antigravityHarness.tree && viewItem =~ /^asset\\./",
+          "group": "2_compare"
+        },
+        {
+          "command": "antigravityHarness.reveal",
+          "when": "view == antigravityHarness.tree && viewItem =~ /^asset\\./",
+          "group": "3_file"
+        },
+        {
+          "command": "antigravityHarness.delete",
+          "when": "view == antigravityHarness.tree && viewItem =~ /^asset\\./",
+          "group": "9_delete"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "antigravityHarness.rename",
+          "when": "false"
+        },
+        {
+          "command": "antigravityHarness.duplicate",
+          "when": "false"
+        },
+        {
+          "command": "antigravityHarness.compare",
+          "when": "false"
+        },
+        {
+          "command": "antigravityHarness.delete",
+          "when": "false"
+        },
+        {
+          "command": "antigravityHarness.reveal",
+          "when": "false"
+        },
+        {
+          "command": "antigravityHarness.open",
+          "when": "false"
+        },
+        {
+          "command": "antigravityHarness.new",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./ && npm run webview",
+    "webview": "tsc -p src/webview && node scripts/webview.mjs",
+    "watch": "tsc -watch -p ./",
+    "watch:webview": "node scripts/webview.mjs --watch",
+    "test": "npm run compile && node --test \"out/test/unit/**/*.test.js\"",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@vscode/codicons": "^0.0.36",
+    "jsonc-parser": "^3.3.1",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^4.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
