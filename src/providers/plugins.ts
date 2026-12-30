@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { parse as parseJsonc } from 'jsonc-parser';
-import { agyBuiltinDir, agyConfigDir } from '../agy-paths';
+import { agyBuiltinDir, agyConfigDir, home } from '../agy-paths';
 import { Asset, HarnessScope, parseMarkdown, readText } from '../harness';
 import type { KindProvider } from './types';
 
@@ -10,9 +10,113 @@ const MANIFESTS = ['plugin.json', path.join('.antigravity-plugin', 'plugin.json'
 
 const PLUGIN_SCOPE = 'plugin:';
 
-/** Plugins are the subfolders of <root>/plugins/ that carry a manifest. */
+const normalizeKey = (p: string): string => {
+  const resolved = path.resolve(p);
+  return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
+};
+
+const toPosix = (p: string): string => p.replace(/\\/g, '/');
+
+const strArray = (value: unknown): string[] => (Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string' && !!v.trim()) : []);
+
+/** Resolves a plugins.json path entry: ~/..., absolute (POSIX or Windows drive), or relative to the dot-dir's parent. */
+function resolveConfigPath(raw: string, configDir: string): string {
+  const trimmed = raw.trim();
+  if (trimmed === '~' || trimmed.startsWith('~/') || trimmed.startsWith('~\\')) {
+    return path.resolve(home(), trimmed.slice(2));
+  }
+  if (path.isAbsolute(trimmed) || /^[A-Za-z]:[\\/]/.test(trimmed)) {
+    return path.resolve(trimmed);
+  }
+  const baseName = path.basename(configDir);
+  const dotDir = baseName === '.agents' || baseName === '.agent' || baseName === '_agents' || baseName === '_agent';
+  const anchor = dotDir ? path.dirname(configDir) : configDir;
+  return path.resolve(anchor, trimmed);
+}
+
+/** Matches an exclude or inherits include_only pattern against a plugin directory per docs/json_configs.md. */
+function matchesFilter(dir: string, pattern: string): boolean {
+  if (!pattern) return false;
+  if (!pattern.includes('/')) return path.basename(dir) === pattern;
+  return toPosix(path.resolve(dir)).endsWith(pattern);
+}
+
+/** Matches an entries include_only pattern (item name or relative subpath under entryDir, no leading / or ..). */
+function matchesEntryInclude(dir: string, entryDir: string, pattern: string): boolean {
+  if (!pattern || pattern.startsWith('/') || pattern.includes('..')) return false;
+  const rel = toPosix(path.relative(entryDir, dir));
+  return path.basename(dir) === pattern || rel === pattern;
+}
+
+/** Reads a plugins.json config file (entries + inherits) and returns resolved plugin directories with a native manifest. */
+function configuredPluginFolders(configFile: string, visited = new Set<string>()): string[] {
+  if (!isFile(configFile)) return [];
+  const key = normalizeKey(configFile);
+  if (visited.has(key)) return [];
+  visited.add(key);
+
+  const doc = readJsonc(configFile);
+  const configDir = path.dirname(configFile);
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const add = (dir: string) => {
+    const dk = normalizeKey(dir);
+    if (seen.has(dk)) return;
+    seen.add(dk);
+    out.push(dir);
+  };
+
+  if (Array.isArray(doc.inherits)) {
+    for (const raw of doc.inherits) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+      const item = raw as Record<string, unknown>;
+      const rawPath = str(item.path);
+      if (!rawPath) continue;
+      const inheritedFile = resolveConfigPath(rawPath, configDir);
+      const includeOnly = strArray(item.include_only);
+      const exclude = strArray(item.exclude);
+      for (const dir of configuredPluginFolders(inheritedFile, visited)) {
+        if (includeOnly.length && !includeOnly.some(p => matchesFilter(dir, p))) continue;
+        if (exclude.some(p => matchesFilter(dir, p))) continue;
+        add(dir);
+      }
+    }
+  }
+
+  if (Array.isArray(doc.entries)) {
+    for (const raw of doc.entries) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+      const item = raw as Record<string, unknown>;
+      const rawPath = str(item.path);
+      if (!rawPath) continue;
+      const entryDir = resolveConfigPath(rawPath, configDir);
+      const includeOnly = strArray(item.include_only);
+      const exclude = strArray(item.exclude);
+      for (const dir of subdirs(entryDir)) {
+        if (manifestOf(dir) === undefined) continue;
+        if (includeOnly.length && !includeOnly.some(p => matchesEntryInclude(dir, entryDir, p))) continue;
+        if (exclude.some(p => matchesFilter(dir, p))) continue;
+        add(dir);
+      }
+    }
+  }
+
+  return out;
+}
+
+/** Plugins are the subfolders of <root>/plugins/ that carry a manifest, plus any plugins declared in <root>/plugins.json. */
 function pluginFolders(base: string): string[] {
-  return subdirs(path.join(base, 'plugins')).filter(dir => manifestOf(dir) !== undefined);
+  const direct = subdirs(path.join(base, 'plugins')).filter(dir => manifestOf(dir) !== undefined);
+  const configured = configuredPluginFolders(path.join(base, 'plugins.json'));
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const dir of [...direct, ...configured]) {
+    const key = normalizeKey(dir);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(dir);
+  }
+  return out;
 }
 
 function subdirs(dir: string): string[] {

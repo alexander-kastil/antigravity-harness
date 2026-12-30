@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 724" width="1200" height="724" role="img" aria-labelledby="title desc">
+  <title id="title">Claude Code to Google Antigravity Migration &amp; Dual-Use Mapping</title>
+  <desc id="desc">Visual mapping showing how Antigravity Harness brings CLAUDE.md, rules, skills, commands, marketplaces, MCP servers, agents, and hooks from Claude Code to Google Antigravity in Dual-Use or Convert &amp; Sync mode, locally with zero telemetry.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16181D"/>
+      <stop offset="100%" stop-color="#1E2128"/>
+    </linearGradient>
+    <linearGradient id="bridge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97757"/>
+      <stop offset="100%" stop-color="#3186FF"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#3186FF"/>
+    </marker>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="2" y="2" width="1196" height="720" rx="16" fill="url(#bg)" stroke="#2E3440" stroke-width="2"/>
+
+  <!-- Header -->
+  <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+    <!-- Antigravity mark -->
+    <g transform="translate(36, 26) scale(0.36)">
+      <path fill="#3186FF" d="M89.6992 93.695C94.3659 97.195 101.366 94.8617 94.9492 88.445C75.6992 69.7783 79.7825 18.445 55.8659 18.445C31.9492 18.445 36.0325 69.7783 16.7825 88.445C9.78251 95.445 17.3658 97.195 22.0325 93.695C40.1159 81.445 38.9492 59.8617 55.8659 59.8617C72.7825 59.8617 71.6159 81.445 89.6992 93.695Z"/>
+    </g>
+    <text x="84" y="48" font-size="22" font-weight="700" fill="#F3F4F6">Claude Code  →  Google Antigravity</text>
+    <text x="84" y="71" font-size="13.5" fill="#9CA3AF">Bring your rules, skills, marketplaces, MCP servers, agents, and hooks along, locally and with zero telemetry</text>
+
+    <!-- Legend pills -->
+    <rect x="820" y="34" width="114" height="28" rx="14" fill="#0F2D24" stroke="#10B981" stroke-width="1.2"/>
+    <circle cx="836" cy="48" r="4" fill="#10B981"/>
+    <text x="847" y="52.5" font-size="12" font-weight="600" fill="#6EE7B7">Dual-Use Live</text>
+
+    <rect x="944" y="34" width="122" height="28" rx="14" fill="#132542" stroke="#3186FF" stroke-width="1.2"/>
+    <circle cx="960" cy="48" r="4" fill="#3186FF"/>
+    <text x="971" y="52.5" font-size="12" font-weight="600" fill="#93C5FD">Convert &amp; Sync</text>
+
+    <rect x="1076" y="34" width="84" height="28" rx="14" fill="#2A2238" stroke="#A78BFA" stroke-width="1.2"/>
+    <circle cx="1092" cy="48" r="4" fill="#A78BFA"/>
+    <text x="1103" y="52.5" font-size="12" font-weight="600" fill="#DDD6FE">Import</text>
+  </g>
+
+  <line x1="40" y1="90" x2="1160" y2="90" stroke="#2B313D" stroke-width="1.2"/>
+
+  <!-- Column headers -->
+  <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2">
+    <circle cx="48" cy="113" r="4.5" fill="#D97757"/>
+    <text x="61" y="117" fill="#E8A089">CLAUDE CODE SOURCE</text>
+
+    <circle cx="494" cy="113" r="4.5" fill="#3186FF"/>
+    <text x="507" y="117" fill="#93C5FD">GOOGLE ANTIGRAVITY TARGET</text>
+
+    <text x="1146" y="117" text-anchor="end" fill="#6B7280">MODES</text>
+  </g>
+
+  <!-- Row 1: Instructions & Rules -->
+  <g transform="translate(0, 132)">
+    <rect x="40" y="0" width="366" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <rect x="40" y="0" width="4" height="62" rx="2" fill="#D97757"/>
+    <text x="60" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">CLAUDE.md &amp; .claude/rules/</text>
+    <text x="60" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Project instructions &amp; path-scoped rules</text>
+
+    <line x1="416" y1="31" x2="472" y2="31" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="486" y="0" width="674" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <text x="506" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">GEMINI.md &amp; .agents/rules/</text>
+    <text x="506" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Glob triggers and always_on frontmatter preserved</text>
+
+    <rect x="1078" y="19" width="66" height="24" rx="12" fill="#2A2238" stroke="#A78BFA" stroke-width="1"/>
+    <text x="1111" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#DDD6FE">Import</text>
+  </g>
+
+  <!-- Row 2: Skills -->
+  <g transform="translate(0, 206)">
+    <rect x="40" y="0" width="366" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <rect x="40" y="0" width="4" height="62" rx="2" fill="#D97757"/>
+    <text x="60" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">skills/*/SKILL.md</text>
+    <text x="60" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Agent Skills with scripts &amp; references</text>
+
+    <line x1="416" y1="31" x2="472" y2="31" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="486" y="0" width="674" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <text x="506" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">skills/*/SKILL.md</text>
+    <text x="506" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Shared 1:1 live in Dual-Use, or copied &amp; normalized</text>
+
+    <rect x="980" y="19" width="76" height="24" rx="12" fill="#0F2D24" stroke="#10B981" stroke-width="1"/>
+    <text x="1018" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#6EE7B7">Dual-Use</text>
+    <rect x="1064" y="19" width="80" height="24" rx="12" fill="#132542" stroke="#3186FF" stroke-width="1"/>
+    <text x="1104" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#93C5FD">Convert</text>
+  </g>
+
+  <!-- Row 3: Commands -->
+  <g transform="translate(0, 280)">
+    <rect x="40" y="0" width="366" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <rect x="40" y="0" width="4" height="62" rx="2" fill="#D97757"/>
+    <text x="60" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">commands/*.md</text>
+    <text x="60" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Claude slash command templates</text>
+
+    <line x1="416" y1="31" x2="472" y2="31" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="486" y="0" width="674" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <text x="506" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">skills/&lt;slug&gt;/SKILL.md</text>
+    <text x="506" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Converted to skills without overwriting existing skills</text>
+
+    <rect x="980" y="19" width="76" height="24" rx="12" fill="#0F2D24" stroke="#10B981" stroke-width="1"/>
+    <text x="1018" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#6EE7B7">Dual-Use</text>
+    <rect x="1064" y="19" width="80" height="24" rx="12" fill="#132542" stroke="#3186FF" stroke-width="1"/>
+    <text x="1104" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#93C5FD">Convert</text>
+  </g>
+
+  <!-- Row 4: Plugins & Marketplaces -->
+  <g transform="translate(0, 354)">
+    <rect x="40" y="0" width="366" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <rect x="40" y="0" width="4" height="62" rx="2" fill="#D97757"/>
+    <text x="60" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">.claude-plugin/ &amp; marketplaces</text>
+    <text x="60" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Local plugin catalogs (marketplace.json)</text>
+
+    <line x1="416" y1="31" x2="472" y2="31" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="486" y="0" width="674" height="62" rx="10" fill="#1D2636" stroke="#3186FF" stroke-width="1.4"/>
+    <text x="506" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#FFFFFF">.antigravity-plugin/ + plugins.json</text>
+    <text x="506" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#BFDBFE">Sidecar live link, or hash-synced into ~/.gemini/config/plugins/</text>
+
+    <rect x="980" y="19" width="76" height="24" rx="12" fill="#0F2D24" stroke="#10B981" stroke-width="1"/>
+    <text x="1018" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#6EE7B7">Dual-Use</text>
+    <rect x="1064" y="19" width="80" height="24" rx="12" fill="#132542" stroke="#3186FF" stroke-width="1"/>
+    <text x="1104" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#93C5FD">Convert</text>
+  </g>
+
+  <!-- Row 5: MCP Servers -->
+  <g transform="translate(0, 428)">
+    <rect x="40" y="0" width="366" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <rect x="40" y="0" width="4" height="62" rx="2" fill="#D97757"/>
+    <text x="60" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">.mcp.json &amp; MCP servers</text>
+    <text x="60" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Stdio and HTTP Model Context Protocol tools</text>
+
+    <line x1="416" y1="31" x2="472" y2="31" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="486" y="0" width="674" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <text x="506" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">mcp_config.json</text>
+    <text x="506" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Stdio &amp; Streamable HTTP with plugin variable declarations</text>
+
+    <rect x="980" y="19" width="76" height="24" rx="12" fill="#0F2D24" stroke="#10B981" stroke-width="1"/>
+    <text x="1018" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#6EE7B7">Dual-Use</text>
+    <rect x="1064" y="19" width="80" height="24" rx="12" fill="#132542" stroke="#3186FF" stroke-width="1"/>
+    <text x="1104" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#93C5FD">Convert</text>
+  </g>
+
+  <!-- Row 6: Agents -->
+  <g transform="translate(0, 502)">
+    <rect x="40" y="0" width="366" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <rect x="40" y="0" width="4" height="62" rx="2" fill="#D97757"/>
+    <text x="60" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">agents/*.md</text>
+    <text x="60" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Custom subagents (Read, Edit, Bash tools)</text>
+
+    <line x1="416" y1="31" x2="472" y2="31" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="486" y="0" width="674" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <text x="506" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">agents/*.md  (native tools array)</text>
+    <text x="506" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Mapped to read_file, edit_file, run_command (untouched in Dual-Use)</text>
+
+    <rect x="1064" y="19" width="80" height="24" rx="12" fill="#132542" stroke="#3186FF" stroke-width="1"/>
+    <text x="1104" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#93C5FD">Convert</text>
+  </g>
+
+  <!-- Row 7: Hooks -->
+  <g transform="translate(0, 576)">
+    <rect x="40" y="0" width="366" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <rect x="40" y="0" width="4" height="62" rx="2" fill="#D97757"/>
+    <text x="60" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">hooks/hooks.json (command)</text>
+    <text x="60" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">PreToolUse, PostToolUse, SessionStart, Stop</text>
+
+    <line x1="416" y1="31" x2="472" y2="31" stroke="url(#bridge)" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="486" y="0" width="674" height="62" rx="10" fill="#21252E" stroke="#343A47" stroke-width="1.2"/>
+    <text x="506" y="26" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#F3F4F6">hooks.json (plugin root)</text>
+    <text x="506" y="47" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#9CA3AF">Command hooks converted; Claude-only JS mods safely skipped</text>
+
+    <rect x="980" y="19" width="76" height="24" rx="12" fill="#0F2D24" stroke="#10B981" stroke-width="1"/>
+    <text x="1018" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#6EE7B7">Dual-Use</text>
+    <rect x="1064" y="19" width="80" height="24" rx="12" fill="#132542" stroke="#3186FF" stroke-width="1"/>
+    <text x="1104" y="35" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#93C5FD">Convert</text>
+  </g>
+
+  <!-- Footer command bar -->
+  <rect x="40" y="658" width="1120" height="44" rx="10" fill="#121418" stroke="#2B313D" stroke-width="1.2"/>
+  <text x="60" y="685" font-family="Cascadia Code, Consolas, monospace" font-size="13" fill="#93C5FD">F1  →  Connect Claude Marketplace...   ·   Sync Claude Marketplaces   ·   Import from Claude</text>
+  <text x="1140" y="685" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#6EE7B7">Local-only · Zero telemetry</text>
+</svg>

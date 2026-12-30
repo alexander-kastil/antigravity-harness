@@ -1,4 +1,6 @@
 import * as assert from 'node:assert/strict';
+import * as fs from 'node:fs';
+import * as os from 'node:os';
 import * as path from 'node:path';
 import { test } from 'node:test';
 import type { Asset, HarnessScope } from '../../src/harness';
@@ -114,4 +116,44 @@ test('the duplicate scope name keeps the builtin scope, and the config copy is s
   assert.equal(swarmScopes[0].readOnly, true);
   const copy = byDir(pluginsProvider.scan(global), 'swarm')!;
   assert.equal(copy.name, 'swarm-copy');
+});
+
+test('pluginsProvider and pluginScopes discover plugins declared in plugins.json with include_only, exclude and inherits', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-plugins-json-'));
+  try {
+    const extRoot = path.join(tmp, 'external-plugins');
+    const sharedRoot = path.join(tmp, 'shared-plugins');
+    const ws = path.join(tmp, 'ws');
+    const write = (file: string, content: string) => {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, content, 'utf8');
+    };
+    write(path.join(extRoot, 'alpha', '.antigravity-plugin', 'plugin.json'), JSON.stringify({ name: 'alpha', description: 'Alpha plugin' }));
+    write(path.join(extRoot, 'beta', '.antigravity-plugin', 'plugin.json'), JSON.stringify({ name: 'beta', description: 'Beta plugin' }));
+    write(path.join(sharedRoot, 'gamma', 'plugin.json'), JSON.stringify({ name: 'gamma', description: 'Gamma plugin' }));
+    write(
+      path.join(tmp, 'shared-plugins.json'),
+      JSON.stringify({ entries: [{ path: sharedRoot.replace(/\\/g, '/') }] }),
+    );
+    write(
+      path.join(ws, '.agents', 'plugins.json'),
+      JSON.stringify({
+        inherits: [{ path: path.join(tmp, 'shared-plugins.json').replace(/\\/g, '/') }],
+        entries: [{ path: extRoot.replace(/\\/g, '/'), exclude: ['beta'] }],
+      }),
+    );
+
+    const wsScope: HarnessScope = { id: 'repo', label: 'ws', root: path.join(ws, '.agents'), workspace: ws, readOnly: false };
+    const found = pluginsProvider.scan(wsScope);
+    assert.deepEqual(
+      found.map(p => p.name).sort(),
+      ['alpha', 'gamma'],
+    );
+    const scopes = pluginScopes([ws]);
+    assert.ok(scopes.some(s => s.id === 'plugin:alpha'));
+    assert.ok(scopes.some(s => s.id === 'plugin:gamma'));
+    assert.equal(scopes.some(s => s.id === 'plugin:beta'), false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });

@@ -196,7 +196,7 @@ function firstParagraph(body: string): string {
   return '';
 }
 
-function listMarkdownRecursive(dir: string, rel = ''): string[] {
+export function listMarkdownRecursive(dir: string, rel = ''): string[] {
   const current = rel ? path.join(dir, rel) : dir;
   if (!isDir(current)) return [];
   const out: string[] = [];
@@ -215,7 +215,7 @@ function listMarkdownRecursive(dir: string, rel = ''): string[] {
   return out;
 }
 
-function listSkillDirs(dir: string): { folder: string; dir: string; file: string }[] {
+export function listSkillDirs(dir: string): { folder: string; dir: string; file: string }[] {
   if (!isDir(dir)) return [];
   let entries: fs.Dirent[];
   try {
@@ -580,7 +580,7 @@ function existingPlugin(dir: string): boolean {
   );
 }
 
-function inspectPluginDir(dir: string, targetDir: string, homeDir: string): {
+export function inspectPluginDir(dir: string, targetDir: string, homeDir: string): {
   manifest: JsonObject;
   contents: ClaudePluginContents;
   notes: string[];
@@ -621,14 +621,14 @@ function inspectPluginDir(dir: string, targetDir: string, homeDir: string): {
   };
 }
 
-function readMcpServersFromPlugin(dir: string, manifest: JsonObject): Record<string, unknown> {
+export function readMcpServersFromPlugin(dir: string, manifest: JsonObject): Record<string, unknown> {
   const fromFile = readJsonc(path.join(dir, '.mcp.json'));
   const fileServers = isObject(fromFile.mcpServers) ? fromFile.mcpServers : {};
   const manifestServers = isObject(manifest.mcpServers) ? manifest.mcpServers : {};
   return { ...manifestServers, ...fileServers };
 }
 
-function summarizePluginContents(contents: ClaudePluginContents): string {
+export function summarizePluginContents(contents: ClaudePluginContents): string {
   const parts: string[] = [];
   if (contents.skills.length) parts.push(`${contents.skills.length} skill${contents.skills.length === 1 ? '' : 's'}`);
   if (contents.commands.length) parts.push(`${contents.commands.length} command${contents.commands.length === 1 ? '' : 's'}`);
@@ -1256,7 +1256,7 @@ function copySkillDir(sourceDir: string, targetDir: string, targetName: string):
   fs.writeFileSync(skillFile, serializeMarkdown('', nextData, doc.body), 'utf8');
 }
 
-function writeSkillFromCommand(sourcePath: string, targetDir: string, targetName: string): void {
+export function writeSkillFromCommand(sourcePath: string, targetDir: string, targetName: string): void {
   const raw = readText(sourcePath);
   const doc = parseMarkdown(raw);
   const desc = (oneLine(doc.data.description) || firstParagraph(doc.body) || `Imported command ${targetName}.`).slice(0, 1024);
@@ -1292,7 +1292,7 @@ function mergeMcpServer(targetFile: string, name: string, serverConfig: Record<s
   return true;
 }
 
-function buildAgyHookSpec(entries: ConvertedHookEntry[]): Record<string, unknown> {
+export function buildAgyHookSpec(entries: ConvertedHookEntry[]): Record<string, unknown> {
   const spec: Record<string, unknown> = {};
   const flat = (event: 'SessionStart' | 'Stop') => {
     const list = entries.filter(e => e.event === event);
@@ -1338,7 +1338,7 @@ function mergeHooks(targetFile: string, groupName: string, entries: ConvertedHoo
   return true;
 }
 
-function sanitizeAuthor(raw: unknown): string | { name: string; url?: string } | undefined {
+export function sanitizeAuthor(raw: unknown): string | { name: string; url?: string } | undefined {
   if (typeof raw === 'string' && raw.trim()) return raw.trim();
   if (!isObject(raw)) return undefined;
   const name = oneLine(raw.name);
@@ -1347,11 +1347,14 @@ function sanitizeAuthor(raw: unknown): string | { name: string; url?: string } |
   return url ? { name, url } : { name };
 }
 
-function sanitizeHttpsUrl(raw: unknown): string | undefined {
+export function sanitizeHttpsUrl(raw: unknown): string | undefined {
   return typeof raw === 'string' && raw.trim().startsWith('https://') ? raw.trim() : undefined;
 }
 
-function writePluginFromClaude(item: ClaudeItem, homeDir: string): string[] {
+export function writePluginFromClaude(
+  item: Pick<ClaudeItem, 'sourcePath' | 'targetPath' | 'targetName' | 'version' | 'workspacePath' | 'notes'>,
+  homeDir: string,
+): string[] {
   const srcDir = item.sourcePath;
   const destDir = item.targetPath;
   const notes: string[] = [...item.notes];

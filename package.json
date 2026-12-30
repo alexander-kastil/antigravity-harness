@@ -1,8 +1,8 @@
 {
   "name": "antigravity-harness",
   "displayName": "Antigravity Harness",
-  "description": "See and shape the instructions, rules, skills, hooks and MCP servers that Google Antigravity (agy) loads, in one panel.",
-  "version": "0.4.1",
+  "description": "Inspect and edit Google Antigravity (agy) rules, skills, plugins, hooks, and MCP servers, and migrate or dual-use Claude Code skills, plugins, and marketplaces locally with zero telemetry.",
+  "version": "0.5.0",
   "publisher": "integrations-at",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -29,13 +29,28 @@
   ],
   "keywords": [
     "antigravity",
+    "google-antigravity",
     "agy",
+    "antigravity-cli",
     "gemini",
     "harness",
     "rules",
     "skills",
+    "agent-skills",
+    "plugins",
+    "agents",
     "hooks",
-    "mcp"
+    "mcp",
+    "claude",
+    "claude-code",
+    "claude-code-alternative",
+    "claude-migration",
+    "claude-skills",
+    "claude-plugins",
+    "claude-marketplace",
+    "agents-md",
+    "gemini-md",
+    "local-first"
   ],
   "main": "./out/src/extension.js",
   "activationEvents": [
@@ -275,6 +290,18 @@
         "title": "Import from Claude",
         "category": "Antigravity Harness",
         "icon": "$(sign-in)"
+      },
+      {
+        "command": "antigravityHarness.connectClaudeMarketplace",
+        "title": "Connect Claude Marketplace...",
+        "category": "Antigravity Harness",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "antigravityHarness.syncClaudeMarketplaces",
+        "title": "Sync Claude Marketplaces",
+        "category": "Antigravity Harness",
+        "icon": "$(sync)"
       }
     ],
     "keybindings": [

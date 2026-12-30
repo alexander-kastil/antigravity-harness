@@ -1,8 +1,10 @@
 # Antigravity Harness
 
-**See what your agent loads, then change it.**
+**See what your agent loads, then change it. Bring your Claude Code setup along.**
 
-Antigravity Harness is a VS Code extension for the harness of Google Antigravity and its `agy` CLI: instructions, rules, skills, agents, plugins, hooks, MCP servers and settings, globally and per workspace, in one tree and one panel. It also reads the session transcripts Antigravity already writes, so you can look back at what a session did.
+Antigravity Harness is a local-first VS Code extension for **Google Antigravity** and the **`agy` CLI**. It shows instructions (`GEMINI.md`, `AGENTS.md`), rules, skills, agents, plugins, hooks, MCP servers, and settings, globally and per workspace, in one tree and one panel. It reads only the files and session transcripts already on your disk: no background telemetry, no proxy, and no external server.
+
+Evaluating Google Antigravity as a **Claude Code alternative** or running both side by side? Antigravity Harness connects your existing **Claude Code plugin marketplaces** live in Dual-Use mode, or copies and converts your skills, plugins, MCP servers, rules, and agents without modifying your Claude files.
 
 When you have found what you need, open `agy` in the editor area right beside your open files, and keep an eye on your remaining 5-hour and weekly subscription grant in the status bar.
 
@@ -12,24 +14,48 @@ When you have found what you need, open `agy` in the editor area right beside yo
 
 Install Antigravity Harness: it opens on the `~/.gemini` folder you already have.
 
-1. Open the Extensions view (Ctrl+Shift+X), search for **Antigravity Harness**, and click **Install**. You can also run `code --install-extension integrations-at.antigravity-harness` in a terminal.
+1. Open the Extensions view (`Ctrl+Shift+X`), search for **Antigravity Harness**, and click **Install**. You can also run `code --install-extension integrations-at.antigravity-harness` in a terminal.
 2. Click **Antigravity Harness** in the status bar (`Ctrl+Alt+G`) or its icon in the activity bar. The tree lists the eight kinds of harness items; the **Open Antigravity Harness** button opens the panel.
 3. Click the Antigravity icon in the editor title bar (`Ctrl+Shift+F1`) to open an `agy` terminal in the editor area beside your open files.
+4. Coming from Claude Code? Press `F1` and run **Antigravity Harness: Connect Claude Marketplace...** (Dual-Use or Convert & Sync) or **Antigravity Harness: Import from Claude** to reuse your skills, plugins, rules, and MCP servers.
 
 > Note: Antigravity Harness needs VS Code 1.100 or newer. The terminal commands need the `agy` command, on your PATH or in `~/.gemini/bin`.
 
+## Switching from Claude Code to Google Antigravity
+
+Moving an established coding workflow should not mean rebuilding your **Claude Code skills**, **plugins**, **marketplaces**, **rules**, **hooks**, and **MCP servers** from scratch. Antigravity Harness connects **Claude Code** and **Google Antigravity** locally on your machine:
+
+- **Connect Claude Marketplace (`F1` -> `Antigravity Harness: Connect Claude Marketplace...`):** Pick a local Claude Code marketplace (auto-discovered from `~/.claude/plugins/known_marketplaces.json` or via folder picker) and choose one of two modes:
+  - **Dual-Use in Place:** Adds non-conflicting Antigravity sidecar files (`.antigravity-plugin/plugin.json`, `mcp_config.json`, and mirrored command skills) alongside your Claude files and registers the marketplace in `plugins.json` (Global or Workspace). Both Claude Code and Google Antigravity load the same repository live.
+  - **Convert & Sync:** Copies and converts selected plugins into `~/.gemini/config/plugins/` (or `.agents/plugins/`), including mapping Claude `agents/*.md` tools to native Antigravity tools, while leaving the Claude marketplace repo untouched.
+- **Sync Claude Marketplaces (`F1` -> `Antigravity Harness: Sync Claude Marketplaces`):** Incrementally refreshes all connected Dual-Use and Convert & Sync marketplaces after plugin updates.
+- **Import from Claude (`F1` -> `Antigravity Harness: Import from Claude`):** Analyzes your open workspace (`CLAUDE.md`, `.claude/`, `.mcp.json`, repo plugins), global user config (`~/.claude`, `~/.claude.json`), and installed marketplace plugins (`~/.claude/plugins`), previews every target path, and converts selected items into Antigravity's native layout without modifying any Claude files.
+- **Local-only and transparent:** Everything runs locally against files on disk. Nothing phones home, nothing scans your device, and nothing joins your agent sessions.
+
+![Mapping of Claude Code rules, skills, commands, marketplaces, MCP servers, agents, and hooks to Google Antigravity](docs/images/claude-to-antigravity.svg)
+
+| Claude Code concept | How Antigravity Harness handles it |
+| --- | --- |
+| `CLAUDE.md` & `.claude/rules/` | Maps to `GEMINI.md` / `.agents/rules/` with glob triggers preserved |
+| `skills/*/SKILL.md` | Shared 1:1 live in Dual-Use mode, or copied cleanly on import and convert |
+| `commands/*.md` | Converted into Antigravity skills (`skills/<slug>/SKILL.md`) |
+| `.claude-plugin/plugin.json` & marketplaces | Dual-Use via sidecar `.antigravity-plugin/plugin.json` + `plugins.json`, or converted into `~/.gemini/config/plugins/` |
+| `.mcp.json` / MCP servers | Converted to `mcp_config.json` (Stdio & Streamable HTTP with variable prompts) |
+| `agents/*.md` | Converted to Antigravity subagents with Claude tools mapped to native Antigravity tools in Convert & Sync / Import (left untouched in Dual-Use so Claude keeps working) |
+| Command `hooks` | Converted to Antigravity `hooks.json` (Claude-only JS hook modules are safely skipped and reported) |
+
 ## Why Antigravity Harness
 
-A harness grows one rule, skill and hook at a time, and it is spread over folders: `~/.gemini/config` for you, `.agents` in each repo, a built-in folder you do not own, and a folder per plugin. A few months in, nobody can say which copy of a skill wins, which rule applies where, or what a session did.
+A harness grows one rule, skill, plugin, and hook at a time across `~/.gemini/config`, each repo's `.agents` folder, `plugins.json` entries, the built-in folder, and individual plugin folders. After a few months, it is hard to tell which copy of a skill wins, which rule applies where, or what a session did.
 
-Antigravity Harness reads those folders and the transcripts of your sessions and puts them side by side. Nothing joins your sessions: no hook, proxy or server.
+Antigravity Harness reads those local folders and your session transcripts side by side. Nothing joins your sessions: no hook, proxy, telemetry, or external server.
 
 | Feature | What it does |
 | --- | --- |
-| [Harness tree and panel](#harness-tree-and-panel) | Lists eight kinds of items across the Global, Workspace, Built-in and plugin scopes, in the side bar and in one panel |
-| [Edit and manage files](#edit-and-manage-files) | Creates, renames, duplicates, deletes and compares items, and edits their frontmatter and text |
+| [Switching from Claude Code](#switching-from-claude-code-to-google-antigravity) | Connects Claude Code marketplaces (Dual-Use or Convert & Sync) and imports skills, rules, agents, hooks, and MCP servers |
+| [Harness tree and panel](#harness-tree-and-panel) | Lists eight kinds of items across Global, Workspace, Built-in, `plugins.json`, and plugin scopes, in the side bar and in one panel |
+| [Edit and manage files](#edit-and-manage-files) | Creates, renames, duplicates, deletes, and compares items, and edits their frontmatter and text |
 | [Skill sources](#skill-sources) | Adds or imports a skill from a public marketplace URL (with security review and destination choice) and updates tracked skills |
-| [Import from Claude](#import-from-claude) | Analyzes your Claude Code workspace, Global and Marketplace harness and imports selected items into Antigravity |
 | [Browse skills](#browse-skills) | Searches the public skills on skills.sh and installs one |
 | [Sessions](#sessions) | Lists your Antigravity sessions and shows the steps of each, read from its transcript |
 | [agy terminals](#agy-terminals) | Opens `agy` in the editor area beside open files, moves panel terminals up, and adds files to context |
@@ -50,7 +76,7 @@ The tree in the side bar and the panel show the same items, in eight kinds:
 | MCP Servers | The servers of an `mcp_config.json` |
 | Settings | The `config.json` and the `agy` CLI settings |
 
-The panel groups them by scope: **Global** (`~/.gemini/config`), **Workspace** (the `.agents` folder of each open folder), **Built-in** (Antigravity's own, read-only) and one scope per plugin. A kind opens as a table of its items in every scope, and an item opens on its own page.
+The panel groups them by scope: **Global** (`~/.gemini/config`), **Workspace** (the `.agents` folder of each open folder), **Built-in** (Antigravity's own, read-only), and one scope per plugin (including plugins registered via `plugins.json`). A kind opens as a table of its items in every scope, and an item opens on its own page.
 
 ![The harness tree with Rules and Skills opened](docs/images/harness-tree.png)
 
@@ -81,10 +107,6 @@ See [Editing](docs/editing.md).
 
 See [Skill sources](docs/skill-sources.md).
 
-## Import from Claude
-
-- **Import from Claude:** run **Antigravity Harness: Import from Claude** (`F1`) to analyze your Claude Code harness across the open workspace (`CLAUDE.md`, `.claude/`, `.mcp.json`, repo plugins), Global user config (`~/.claude`, `~/.claude.json`), and installed Marketplace plugins (`~/.claude/plugins`), select which items to bring over, and convert rules, commands, skills, agents, hooks, MCP servers and plugins into Antigravity's native layout without modifying any Claude files.
-
 ## Browse skills
 
 **Browse skills** in the panel searches the public skills on skills.sh. The network is used only when you search. **Install** goes through Add Skill from URL.
@@ -105,7 +127,7 @@ See [Sessions](docs/sessions.md).
 
 ## agy terminals
 
-Run the `agy` CLI in the VS Code editor area side by side with your open files — or alongside multiple visible terminals in the editor area and bottom panel:
+Run the `agy` CLI in the VS Code editor area side by side with your open files, or alongside multiple visible terminals in the editor area and bottom panel:
 
 ![Antigravity CLI running in an editor-area terminal side by side with README.md and a PowerShell terminal in the bottom panel](docs/images/agy-side-by-side.png)
 
@@ -114,7 +136,7 @@ Run the `agy` CLI in the VS Code editor area side by side with your open files �
 - **Move Terminal to Editor Area:** run **`Antigravity Harness: Move Terminal to Editor Area`** to move an already-running terminal from the bottom panel up into the editor area beside your open files.
 - **Add to agy Context:** right-click files or folders in Explorer to insert `@path` mentions into the active terminal.
 
-The placement, side-by-side split, executable and extra CLI arguments are configurable under `antigravityHarness.terminal.*`.
+The placement, side-by-side split, executable, and extra CLI arguments are configurable under `antigravityHarness.terminal.*`.
 
 ![The two agy commands in the command palette](docs/images/agy-commands.png)
 
@@ -122,21 +144,17 @@ See [agy terminals](docs/agy-terminals.md).
 
 ## Status bar and remaining grant
 
-- **Antigravity Harness opener (`Ctrl+Alt+G`):** sits on the left of the status bar and opens the Antigravity Harness panel in one click.
+- **Antigravity Harness opener (`Ctrl+Alt+G`):** sits on the left of the status bar and opens the Antigravity Harness panel.
 - **Remaining grant indicator:** sits on the right of the status bar (`5h 95% · wk 94%`), polling `agy usage --json` in the background. Hovering shows bullet bars for each model group's remaining 5-hour and weekly grant, threshold markers, a time-remaining tick, and the reset countdown. Turns amber at or below `antigravityHarness.quota.warnRemainingPercent` (default `25%`) and red at or below `antigravityHarness.quota.criticalRemainingPercent` (default `10%`). Click to open Antigravity Harness.
 
-## Features
+## Documentation
 
-| Feature | Summary |
-| --- | --- |
-| [Main window](docs/main-window.md) | The side bar tree and the panel, with the Global, Workspace, Built-in and plugin scopes |
-| [Harness kinds](docs/harness-kinds.md) | The eight kinds of items, where each is stored and which ones you can change |
-| [Editing](docs/editing.md) | Edits frontmatter and text, and creates, renames, duplicates, deletes and compares items |
-| [Skill sources](docs/skill-sources.md) | Adds skills from skills.sh or GitHub, and updates the ones that came from a source |
-| [Browse skills](docs/skills-catalog.md) | Searches the public skills on skills.sh and installs one |
-| [Sessions](docs/sessions.md) | Lists your Antigravity sessions and shows the steps of each |
-| [agy terminals](docs/agy-terminals.md) | Opens `agy` in the editor area beside open files, moves panel terminals up, and adds files to context |
-| [Commands](docs/commands.md) | Every Antigravity Harness command, what it does and where to find it |
+- [Main window](docs/main-window.md) and [Harness kinds](docs/harness-kinds.md)
+- [Editing](docs/editing.md)
+- [Skill sources](docs/skill-sources.md) and [Browse skills](docs/skills-catalog.md)
+- [Sessions](docs/sessions.md)
+- [agy terminals](docs/agy-terminals.md)
+- [Commands](docs/commands.md)
 
 ## Contributing
 

@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { agyConfigDir } from './agy-paths';
 import { importFromClaude } from './claude-import-command';
+import { connectClaudeMarketplace, syncClaudeMarketplaces } from './claude-marketplace-command';
 import { registerAssetCommands } from './commands';
 import { Category, KINDS, ScopeView } from './harness';
 import { HarnessPanel } from './panel';
@@ -72,6 +73,8 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('antigravityHarness.importSkillFromMarketplace', safely(arg => importSkillFromMarketplace(typeof arg === 'string' ? arg : undefined, () => { onRefresh(); HarnessPanel.update(); }))),
     vscode.commands.registerCommand('antigravityHarness.updateSkills', safely(() => updateSkills())),
     vscode.commands.registerCommand('antigravityHarness.importFromClaude', safely(() => importFromClaude(onRefresh))),
+    vscode.commands.registerCommand('antigravityHarness.connectClaudeMarketplace', safely(() => connectClaudeMarketplace(onRefresh))),
+    vscode.commands.registerCommand('antigravityHarness.syncClaudeMarketplaces', safely(() => syncClaudeMarketplaces(onRefresh))),
   );
 }
 
