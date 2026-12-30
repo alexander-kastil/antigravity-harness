@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { convertToAgentsMd } from './agents-md-command';
 import { agyConfigDir } from './agy-paths';
 import { importFromClaude } from './claude-import-command';
 import { connectClaudeMarketplace, syncClaudeMarketplaces } from './claude-marketplace-command';
@@ -75,6 +76,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('antigravityHarness.importFromClaude', safely(() => importFromClaude(onRefresh))),
     vscode.commands.registerCommand('antigravityHarness.connectClaudeMarketplace', safely(() => connectClaudeMarketplace(onRefresh))),
     vscode.commands.registerCommand('antigravityHarness.syncClaudeMarketplaces', safely(() => syncClaudeMarketplaces(onRefresh))),
+    vscode.commands.registerCommand('antigravityHarness.convertToAgentsMd', safely(() => convertToAgentsMd(onRefresh))),
   );
 }
 

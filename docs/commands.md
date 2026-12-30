@@ -26,6 +26,7 @@ Every command is under the **Antigravity Harness** category. The ones marked Pal
 | Import from Claude | Analyzes the workspace, Global and Marketplace Claude harness and imports selected items into Antigravity | Palette |
 | Connect Claude Marketplace... | Connects a local Claude Code marketplace in **Dual-Use** mode (in-place sidecars + `plugins.json`) or **Convert & Sync** mode (copies & converts plugins into Antigravity without modifying the Claude repo) | Palette |
 | Sync Claude Marketplaces | Incrementally refreshes all connected Dual-Use and Convert & Sync Claude marketplaces | Palette |
+| Convert Harness to AGENTS.md | Exports workspace `GEMINI.md`, `.agents/rules/*.md`, and optional global skills into the open `AGENTS.md` + `.agents/skills/` convention without modifying existing files | Palette |
 | Open agy Here | Opens an `agy` terminal in the editor area (beside open files) for the workspace folder | Tree title bar, Palette |
 | New agy Terminal | Opens another `agy` terminal in the editor area beside open files (`agy`, `agy (2)`, ...) | Editor title bar, `Ctrl+Shift+F1`, Palette |
 | Move Terminal to Editor Area | Moves the active panel terminal into the editor area, beside open files | Panel terminal tab menu, Palette |

@@ -30,6 +30,7 @@ Moving an established coding workflow should not mean rebuilding your **Claude C
   - **Convert & Sync:** Copies and converts selected plugins into `~/.gemini/config/plugins/` (or `.agents/plugins/`), including mapping Claude `agents/*.md` tools to native Antigravity tools, while leaving the Claude marketplace repo untouched.
 - **Sync Claude Marketplaces (`F1` -> `Antigravity Harness: Sync Claude Marketplaces`):** Incrementally refreshes all connected Dual-Use and Convert & Sync marketplaces after plugin updates.
 - **Import from Claude (`F1` -> `Antigravity Harness: Import from Claude`):** Analyzes your open workspace (`CLAUDE.md`, `.claude/`, `.mcp.json`, repo plugins), global user config (`~/.claude`, `~/.claude.json`), and installed marketplace plugins (`~/.claude/plugins`), previews every target path, and converts selected items into Antigravity's native layout without modifying any Claude files.
+- **Convert Harness to AGENTS.md (`F1` -> `Antigravity Harness: Convert Harness to AGENTS.md`):** Exports your workspace `GEMINI.md`, `.agents/rules/*.md`, and optional global skills into the open `AGENTS.md` + `.agents/skills/` convention (emitting nested `<dir>/AGENTS.md` for single-directory glob rules) without modifying your existing Antigravity files.
 - **Local-only and transparent:** Everything runs locally against files on disk. Nothing phones home, nothing scans your device, and nothing joins your agent sessions.
 
 ![Mapping of Claude Code rules, skills, commands, marketplaces, MCP servers, agents, and hooks to Google Antigravity](docs/images/claude-to-antigravity.png)
@@ -155,6 +156,15 @@ See [agy terminals](docs/agy-terminals.md).
 - [Sessions](docs/sessions.md)
 - [agy terminals](docs/agy-terminals.md)
 - [Commands](docs/commands.md)
+
+## Other extensions in the Harness family
+
+Using more than one coding agent? The same local-first harness workflow is available for GitHub Copilot and Claude Code:
+
+| Extension | Agent | What it does | Install |
+| --- | --- | --- | --- |
+| **[Copilot Harness](https://marketplace.visualstudio.com/items?itemName=integrations-at.copilot-harness)** | GitHub Copilot | Inspects your GitHub Copilot harness, tracks session costs, adds bring-your-own-model (BYOK) support, connects Claude Code marketplaces, and exports to `AGENTS.md` | [Marketplace](https://marketplace.visualstudio.com/items?itemName=integrations-at.copilot-harness) · [GitHub](https://github.com/alexander-kastil/copilot-harness) |
+| **[Claude Harness](https://marketplace.visualstudio.com/items?itemName=integrations-at.claude-harness)** | Claude Code | Visual harness engineering for Claude Code: inspect agents, skills, hooks, and rules per session, and export your setup to open `AGENTS.md` conventions | [Marketplace](https://marketplace.visualstudio.com/items?itemName=integrations-at.claude-harness) · [GitHub](https://github.com/alexander-kastil/claude-harness) |
 
 ## Contributing
 

@@ -2,7 +2,7 @@
   "name": "antigravity-harness",
   "displayName": "Antigravity Harness",
   "description": "Inspect and edit Google Antigravity (agy) rules, skills, plugins, hooks, and MCP servers, and migrate or dual-use Claude Code skills, plugins, and marketplaces locally with zero telemetry.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publisher": "integrations-at",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -302,6 +302,12 @@
         "title": "Sync Claude Marketplaces",
         "category": "Antigravity Harness",
         "icon": "$(sync)"
+      },
+      {
+        "command": "antigravityHarness.convertToAgentsMd",
+        "title": "Convert Harness to AGENTS.md",
+        "category": "Antigravity Harness",
+        "icon": "$(export)"
       }
     ],
     "keybindings": [
