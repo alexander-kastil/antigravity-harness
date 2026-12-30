@@ -21,7 +21,9 @@ Every command is under the **Antigravity Harness** category. The ones marked Pal
 | Delete | Removes an item after a card | Context menu of an item, its page |
 | Reveal in File Explorer | Shows an item's file in the file manager | Context menu of an item, its page |
 | Add Skill from URL... | Installs the skills at a skills.sh or GitHub address | Palette, **Install** on Browse skills |
+| Import Skill from Public Marketplace... | Pastes a public marketplace URL, runs a security review, and installs into Repo, User Global or a specific Private Marketplace | Palette |
 | Update Skills | Updates the skills that came from a source | Palette |
+| Import from Claude | Analyzes the workspace, Global and Marketplace Claude harness and imports selected items into Antigravity | Palette |
 | Open agy Here | Opens an `agy` terminal in the editor area (beside open files) for the workspace folder | Tree title bar, Palette |
 | New agy Terminal | Opens another `agy` terminal in the editor area beside open files (`agy`, `agy (2)`, ...) | Editor title bar, `Ctrl+Shift+F1`, Palette |
 | Move Terminal to Editor Area | Moves the active panel terminal into the editor area, beside open files | Panel terminal tab menu, Palette |

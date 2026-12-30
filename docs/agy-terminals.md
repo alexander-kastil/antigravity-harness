@@ -8,7 +8,9 @@
 </tr>
 </table>
 
-Antigravity Harness opens the `agy` CLI in the VS Code editor area by default — beside your open files so you can review code side by side with the terminal.
+Antigravity Harness opens the `agy` CLI in the VS Code editor area by default — beside your open files or alongside multiple visible terminals. Run **`Antigravity Harness: New agy Terminal`** (`Ctrl+Shift+F1`) to start one beside your active editor.
+
+![Antigravity CLI running in an editor-area terminal side by side with README.md and a PowerShell terminal in the bottom panel](images/agy-side-by-side.png)
 
 | Command | Does | Where |
 | --- | --- | --- |

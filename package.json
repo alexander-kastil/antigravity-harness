@@ -2,7 +2,7 @@
   "name": "antigravity-harness",
   "displayName": "Antigravity Harness",
   "description": "See and shape the instructions, rules, skills, hooks and MCP servers that Google Antigravity (agy) loads, in one panel.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "publisher": "integrations-at",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -259,10 +259,22 @@
         "icon": "$(cloud-download)"
       },
       {
+        "command": "antigravityHarness.importSkillFromMarketplace",
+        "title": "Import Skill from Public Marketplace...",
+        "category": "Antigravity Harness",
+        "icon": "$(shield)"
+      },
+      {
         "command": "antigravityHarness.updateSkills",
         "title": "Update Skills",
         "category": "Antigravity Harness",
         "icon": "$(sync)"
+      },
+      {
+        "command": "antigravityHarness.importFromClaude",
+        "title": "Import from Claude",
+        "category": "Antigravity Harness",
+        "icon": "$(sign-in)"
       }
     ],
     "keybindings": [

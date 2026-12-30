@@ -28,7 +28,8 @@ Antigravity Harness reads those folders and the transcripts of your sessions and
 | --- | --- |
 | [Harness tree and panel](#harness-tree-and-panel) | Lists eight kinds of items across the Global, Workspace, Built-in and plugin scopes, in the side bar and in one panel |
 | [Edit and manage files](#edit-and-manage-files) | Creates, renames, duplicates, deletes and compares items, and edits their frontmatter and text |
-| [Skill sources](#skill-sources) | Adds a skill from a skills.sh or GitHub address and updates the ones that came from a source |
+| [Skill sources](#skill-sources) | Adds or imports a skill from a public marketplace URL (with security review and destination choice) and updates tracked skills |
+| [Import from Claude](#import-from-claude) | Analyzes your Claude Code workspace, Global and Marketplace harness and imports selected items into Antigravity |
 | [Browse skills](#browse-skills) | Searches the public skills on skills.sh and installs one |
 | [Sessions](#sessions) | Lists your Antigravity sessions and shows the steps of each, read from its transcript |
 | [agy terminals](#agy-terminals) | Opens `agy` in the editor area beside open files, moves panel terminals up, and adds files to context |
@@ -74,10 +75,15 @@ See [Editing](docs/editing.md).
 
 ## Skill sources
 
+- **Import Skill from Public Marketplace:** run **Antigravity Harness: Import Skill from Public Marketplace...** (`F1`), paste a skills.sh or GitHub URL, inspect the automated security review of every file in the skill, and choose whether to install it into the **repo** (`.agents/skills`), **user global** (`~/.gemini/config/skills`), or a **specific private marketplace** plugin.
 - **Add Skill from URL:** asks for a skills.sh or GitHub address, then for the folder, Global or a workspace, and copies the skills there. A skill that is already there is left as it is.
 - **Update Skills:** installs each skill that has a recorded source again, and replaces a copy only when it differs.
 
 See [Skill sources](docs/skill-sources.md).
+
+## Import from Claude
+
+- **Import from Claude:** run **Antigravity Harness: Import from Claude** (`F1`) to analyze your Claude Code harness across the open workspace (`CLAUDE.md`, `.claude/`, `.mcp.json`, repo plugins), Global user config (`~/.claude`, `~/.claude.json`), and installed Marketplace plugins (`~/.claude/plugins`), select which items to bring over, and convert rules, commands, skills, agents, hooks, MCP servers and plugins into Antigravity's native layout without modifying any Claude files.
 
 ## Browse skills
 
@@ -99,9 +105,13 @@ See [Sessions](docs/sessions.md).
 
 ## agy terminals
 
-- **New agy Terminal (`Ctrl+Shift+F1`):** opens an `agy` terminal in the editor area beside your open files, using the button in the editor title bar or the command palette.
-- **Open agy Here:** opens an `agy` terminal in the workspace folder (or picks one when several folders are open), from the tree title bar or command palette.
-- **Move Terminal to Editor Area:** moves an already-running terminal from the bottom panel up into the editor area beside your open files.
+Run the `agy` CLI in the VS Code editor area side by side with your open files — or alongside multiple visible terminals in the editor area and bottom panel:
+
+![Antigravity CLI running in an editor-area terminal side by side with README.md and a PowerShell terminal in the bottom panel](docs/images/agy-side-by-side.png)
+
+- **New agy Terminal (`Ctrl+Shift+F1`):** run **`Antigravity Harness: New agy Terminal`** (or click the Antigravity icon in the editor title bar) to open an `agy` terminal in the editor area beside your open files. Run it again to open additional visible `agy` terminals side by side (`agy (2)`, ...).
+- **Open agy Here:** run **`Antigravity Harness: Open agy Here`** from the tree title bar or Command Palette (`F1`) to open an `agy` terminal in the workspace folder (or pick one when several folders are open).
+- **Move Terminal to Editor Area:** run **`Antigravity Harness: Move Terminal to Editor Area`** to move an already-running terminal from the bottom panel up into the editor area beside your open files.
 - **Add to agy Context:** right-click files or folders in Explorer to insert `@path` mentions into the active terminal.
 
 The placement, side-by-side split, executable and extra CLI arguments are configurable under `antigravityHarness.terminal.*`.

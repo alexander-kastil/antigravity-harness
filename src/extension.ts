@@ -1,11 +1,12 @@
 import * as vscode from 'vscode';
 import { agyConfigDir } from './agy-paths';
+import { importFromClaude } from './claude-import-command';
 import { registerAssetCommands } from './commands';
 import { Category, KINDS, ScopeView } from './harness';
 import { HarnessPanel } from './panel';
 import { scanScopes } from './providers';
 import { registerQuota } from './quota';
-import { addSkillFromUrl, updateSkills } from './skills-commands';
+import { addSkillFromUrl, importSkillFromMarketplace, updateSkills } from './skills-commands';
 import { addToAgyContext, moveTerminalToEditor, newAgyTerminal, openAgyHere } from './terminals';
 import { HarnessTree } from './tree';
 
@@ -68,7 +69,9 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('antigravityHarness.moveTerminalToEditor', safely(() => moveTerminalToEditor())),
     vscode.commands.registerCommand('antigravityHarness.addToAgyContext', safely((clicked, selected) => addToAgyContext(clicked as vscode.Uri | undefined, selected as vscode.Uri[] | undefined))),
     vscode.commands.registerCommand('antigravityHarness.addSkillFromUrl', safely(arg => addSkillFromUrl(typeof arg === 'string' ? arg : undefined))),
+    vscode.commands.registerCommand('antigravityHarness.importSkillFromMarketplace', safely(arg => importSkillFromMarketplace(typeof arg === 'string' ? arg : undefined, () => { onRefresh(); HarnessPanel.update(); }))),
     vscode.commands.registerCommand('antigravityHarness.updateSkills', safely(() => updateSkills())),
+    vscode.commands.registerCommand('antigravityHarness.importFromClaude', safely(() => importFromClaude(onRefresh))),
   );
 }
 
