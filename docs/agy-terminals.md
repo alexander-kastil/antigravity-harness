@@ -8,14 +8,25 @@
 </tr>
 </table>
 
-Two commands start the `agy` CLI in a VS Code terminal, so you can carry on in Antigravity once you have looked at your harness. Both are in the command palette (Ctrl+Shift+P), under **Antigravity Harness**.
+Antigravity Harness opens the `agy` CLI in the VS Code editor area by default — beside your open files so you can review code side by side with the terminal.
 
-| Command | Does |
-| --- | --- |
-| Open agy Here | Opens a terminal named `agy` in the first workspace folder and runs `agy` in it |
-| New agy Terminal | Opens one more `agy` terminal the same way |
+| Command | Does | Where |
+| --- | --- | --- |
+| New agy Terminal | Opens a new `agy` terminal in the editor area (beside open files when any are open), in the active editor's workspace folder | Editor title bar button, `Ctrl+Shift+F1`, Palette |
+| Open agy Here | Opens an `agy` terminal in a workspace folder (asks which one when several are open) or your home folder | Tree title bar, Palette |
+| Move Terminal to Editor Area | Moves an already-running terminal from the bottom panel into the editor area, beside open files | Right-click a panel terminal tab, Palette |
+| Add to agy Context | Types selected files or folders as `@path` mentions into the active terminal without pressing Enter | Right-click in Explorer |
 
-The command that starts `agy` is `agy` when it is on your PATH. On Windows, when it is not, the extension uses `~/.gemini/bin/agy.exe`.
+## Settings
+
+Find these under **Antigravity Harness > Terminals** in VS Code Settings:
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| `antigravityHarness.terminal.location` | Where terminals open: `editor` for the editor area, `panel` for the bottom panel | `editor` |
+| `antigravityHarness.terminal.openToSide` | Opens a terminal beside open files instead of in their group (when location is `editor`) | `true` |
+| `antigravityHarness.terminal.command` | The command or full path that starts `agy`. Empty or `agy` uses `agy` on PATH, or `~/.gemini/bin/agy.exe` on Windows | `agy` |
+| `antigravityHarness.terminal.args` | Extra arguments added right after the command when starting an interactive `agy` session | Empty |
 
 ![The two agy commands in the command palette](images/agy-commands.png)
 

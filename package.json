@@ -2,7 +2,7 @@
   "name": "antigravity-harness",
   "displayName": "Antigravity Harness",
   "description": "See and shape the instructions, rules, skills, hooks and MCP servers that Google Antigravity (agy) loads, in one panel.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "publisher": "integrations-at",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
@@ -46,6 +46,7 @@
       "terminal.integrated.commandsToSkipShell": [
         "antigravityHarness.newAgyTerminal",
         "antigravityHarness.openAgyHere",
+        "antigravityHarness.moveTerminalToEditor",
         "antigravityHarness.open"
       ]
     },
@@ -89,8 +90,52 @@
         }
       },
       {
-        "title": "Lists",
+        "title": "Quota",
         "order": 2,
+        "properties": {
+          "antigravityHarness.quota.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 1,
+            "description": "Show the Antigravity remaining grant item in the status bar and poll `agy usage --json`. Turn off to hide it and stop polling."
+          },
+          "antigravityHarness.quota.warnRemainingPercent": {
+            "type": "number",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 100,
+            "order": 2,
+            "description": "Remaining grant percentage at or below which the status bar item turns to the warning color and bars turn amber."
+          },
+          "antigravityHarness.quota.criticalRemainingPercent": {
+            "type": "number",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "order": 3,
+            "description": "Remaining grant percentage at or below which the status bar item turns to the error color and bars turn red. Not higher than the warning share."
+          },
+          "antigravityHarness.quota.activeRefreshSeconds": {
+            "type": "number",
+            "default": 60,
+            "minimum": 10,
+            "maximum": 3600,
+            "order": 4,
+            "description": "Seconds between reads of the remaining grant while Antigravity was used in the last 10 minutes."
+          },
+          "antigravityHarness.quota.idleRefreshSeconds": {
+            "type": "number",
+            "default": 120,
+            "minimum": 10,
+            "maximum": 3600,
+            "order": 5,
+            "description": "Seconds between reads of the remaining grant while Antigravity is idle."
+          }
+        }
+      },
+      {
+        "title": "Lists",
+        "order": 3,
         "properties": {
           "antigravityHarness.lists.sessions": {
             "type": "number",
@@ -179,13 +224,33 @@
         "command": "antigravityHarness.openAgyHere",
         "title": "Open agy Here",
         "category": "Antigravity Harness",
-        "icon": "$(terminal)"
+        "icon": {
+          "light": "media/agy-mark-light.svg",
+          "dark": "media/agy-mark-dark.svg"
+        }
       },
       {
         "command": "antigravityHarness.newAgyTerminal",
         "title": "New agy Terminal",
         "category": "Antigravity Harness",
-        "icon": "$(terminal)"
+        "icon": {
+          "light": "media/agy-mark-light.svg",
+          "dark": "media/agy-mark-dark.svg"
+        }
+      },
+      {
+        "command": "antigravityHarness.moveTerminalToEditor",
+        "title": "Move Terminal to Editor Area",
+        "category": "Antigravity Harness",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "antigravityHarness.addToAgyContext",
+        "title": "Add to agy Context",
+        "icon": {
+          "light": "media/agy-mark-light.svg",
+          "dark": "media/agy-mark-dark.svg"
+        }
       },
       {
         "command": "antigravityHarness.addSkillFromUrl",
@@ -200,7 +265,36 @@
         "icon": "$(sync)"
       }
     ],
+    "keybindings": [
+      {
+        "command": "antigravityHarness.newAgyTerminal",
+        "key": "ctrl+shift+f1"
+      },
+      {
+        "command": "antigravityHarness.open",
+        "key": "ctrl+alt+g"
+      }
+    ],
     "menus": {
+      "editor/title": [
+        {
+          "command": "antigravityHarness.newAgyTerminal",
+          "group": "navigation@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "antigravityHarness.addToAgyContext",
+          "group": "6_copypath@98"
+        }
+      ],
+      "terminal/title/context": [
+        {
+          "command": "antigravityHarness.moveTerminalToEditor",
+          "when": "!terminalInEditorArea",
+          "group": "navigation@1"
+        }
+      ],
       "view/title": [
         {
           "command": "antigravityHarness.refresh",
@@ -209,6 +303,11 @@
         },
         {
           "command": "antigravityHarness.open",
+          "when": "view == antigravityHarness.tree",
+          "group": "navigation"
+        },
+        {
+          "command": "antigravityHarness.openAgyHere",
           "when": "view == antigravityHarness.tree",
           "group": "navigation"
         }
@@ -272,11 +371,11 @@
           "when": "false"
         },
         {
-          "command": "antigravityHarness.open",
+          "command": "antigravityHarness.new",
           "when": "false"
         },
         {
-          "command": "antigravityHarness.new",
+          "command": "antigravityHarness.addToAgyContext",
           "when": "false"
         }
       ]

@@ -4,7 +4,7 @@
 
 Antigravity Harness is a VS Code extension for the harness of Google Antigravity and its `agy` CLI: instructions, rules, skills, agents, plugins, hooks, MCP servers and settings, globally and per workspace, in one tree and one panel. It also reads the session transcripts Antigravity already writes, so you can look back at what a session did.
 
-When you have found what you need, open `agy` in a terminal of the same window, in the folder you are looking at.
+When you have found what you need, open `agy` in the editor area right beside your open files, and keep an eye on your remaining 5-hour and weekly subscription grant in the status bar.
 
 ![Antigravity Harness: the harness tree in the side bar and the panel with every scope](docs/images/main-window.png)
 
@@ -13,8 +13,8 @@ When you have found what you need, open `agy` in a terminal of the same window, 
 Install Antigravity Harness: it opens on the `~/.gemini` folder you already have.
 
 1. Open the Extensions view (Ctrl+Shift+X), search for **Antigravity Harness**, and click **Install**. You can also run `code --install-extension integrations-at.antigravity-harness` in a terminal.
-2. Click the **Antigravity Harness** icon in the activity bar. The tree lists the eight kinds of harness items; the **Open Antigravity Harness** button in its title opens the panel.
-3. Pick an item in the tree or the panel to view and edit it.
+2. Click **Antigravity Harness** in the status bar (`Ctrl+Alt+G`) or its icon in the activity bar. The tree lists the eight kinds of harness items; the **Open Antigravity Harness** button opens the panel.
+3. Click the Antigravity icon in the editor title bar (`Ctrl+Shift+F1`) to open an `agy` terminal in the editor area beside your open files.
 
 > Note: Antigravity Harness needs VS Code 1.100 or newer. The terminal commands need the `agy` command, on your PATH or in `~/.gemini/bin`.
 
@@ -31,7 +31,8 @@ Antigravity Harness reads those folders and the transcripts of your sessions and
 | [Skill sources](#skill-sources) | Adds a skill from a skills.sh or GitHub address and updates the ones that came from a source |
 | [Browse skills](#browse-skills) | Searches the public skills on skills.sh and installs one |
 | [Sessions](#sessions) | Lists your Antigravity sessions and shows the steps of each, read from its transcript |
-| [agy terminals](#agy-terminals) | Opens `agy` in a terminal in the folder you pick, or in a new one |
+| [agy terminals](#agy-terminals) | Opens `agy` in the editor area beside open files, moves panel terminals up, and adds files to context |
+| [Status bar & remaining grant](#status-bar-and-remaining-grant) | Opens Antigravity Harness from the left status bar and visualizes your remaining 5-hour and weekly grant on the right |
 
 ## Harness tree and panel
 
@@ -98,14 +99,21 @@ See [Sessions](docs/sessions.md).
 
 ## agy terminals
 
-- **Open agy Here:** opens a terminal named `agy` in the folder of the workspace and starts `agy` in it.
-- **New agy Terminal:** opens one more.
+- **New agy Terminal (`Ctrl+Shift+F1`):** opens an `agy` terminal in the editor area beside your open files, using the button in the editor title bar or the command palette.
+- **Open agy Here:** opens an `agy` terminal in the workspace folder (or picks one when several folders are open), from the tree title bar or command palette.
+- **Move Terminal to Editor Area:** moves an already-running terminal from the bottom panel up into the editor area beside your open files.
+- **Add to agy Context:** right-click files or folders in Explorer to insert `@path` mentions into the active terminal.
 
-Both are in the command palette.
+The placement, side-by-side split, executable and extra CLI arguments are configurable under `antigravityHarness.terminal.*`.
 
 ![The two agy commands in the command palette](docs/images/agy-commands.png)
 
 See [agy terminals](docs/agy-terminals.md).
+
+## Status bar and remaining grant
+
+- **Antigravity Harness opener (`Ctrl+Alt+G`):** sits on the left of the status bar and opens the Antigravity Harness panel in one click.
+- **Remaining grant indicator:** sits on the right of the status bar (`5h 95% · wk 94%`), polling `agy usage --json` in the background. Hovering shows bullet bars for each model group's remaining 5-hour and weekly grant, threshold markers, a time-remaining tick, and the reset countdown. Turns amber at or below `antigravityHarness.quota.warnRemainingPercent` (default `25%`) and red at or below `antigravityHarness.quota.criticalRemainingPercent` (default `10%`). Click to open Antigravity Harness.
 
 ## Features
 
@@ -117,7 +125,7 @@ See [agy terminals](docs/agy-terminals.md).
 | [Skill sources](docs/skill-sources.md) | Adds skills from skills.sh or GitHub, and updates the ones that came from a source |
 | [Browse skills](docs/skills-catalog.md) | Searches the public skills on skills.sh and installs one |
 | [Sessions](docs/sessions.md) | Lists your Antigravity sessions and shows the steps of each |
-| [agy terminals](docs/agy-terminals.md) | Opens `agy` in a terminal in the folder you pick, or in a new one |
+| [agy terminals](docs/agy-terminals.md) | Opens `agy` in the editor area beside open files, moves panel terminals up, and adds files to context |
 | [Commands](docs/commands.md) | Every Antigravity Harness command, what it does and where to find it |
 
 ## Contributing
