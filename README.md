@@ -32,7 +32,7 @@ Moving an established coding workflow should not mean rebuilding your **Claude C
 - **Import from Claude (`F1` -> `Antigravity Harness: Import from Claude`):** Analyzes your open workspace (`CLAUDE.md`, `.claude/`, `.mcp.json`, repo plugins), global user config (`~/.claude`, `~/.claude.json`), and installed marketplace plugins (`~/.claude/plugins`), previews every target path, and converts selected items into Antigravity's native layout without modifying any Claude files.
 - **Local-only and transparent:** Everything runs locally against files on disk. Nothing phones home, nothing scans your device, and nothing joins your agent sessions.
 
-![Mapping of Claude Code rules, skills, commands, marketplaces, MCP servers, agents, and hooks to Google Antigravity](docs/images/claude-to-antigravity.svg)
+![Mapping of Claude Code rules, skills, commands, marketplaces, MCP servers, agents, and hooks to Google Antigravity](docs/images/claude-to-antigravity.png)
 
 | Claude Code concept | How Antigravity Harness handles it |
 | --- | --- |
