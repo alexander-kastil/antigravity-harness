@@ -312,6 +312,13 @@ function copyNormalizedSkill(sourceDir: string, targetDir: string, slug: string)
   fs.writeFileSync(skillFile, serializeMarkdown('', { name: slug, description: desc }, doc.body), 'utf8');
 }
 
+/** True when converting the selection writes to an AGENTS.md that already exists; the root file also gets the index of the workspace's skills. */
+export function touchesExistingAgentsMd(analysis: AgentsMdAnalysis, selectedItems: AgentsMdSourceItem[]): boolean {
+  if (selectedItems.some(i => i.kind !== 'skill' && i.existsAtTarget)) return true;
+  if (!analysis.rootAgentsMdExists) return false;
+  return selectedItems.some(i => i.kind === 'skill') || listSkillFolders(path.join(analysis.workspacePath, '.agents', 'skills')).length > 0;
+}
+
 /** Converts selected Antigravity harness items into the open AGENTS.md + .agents/skills convention. */
 export function convertHarnessToAgentsMd(
   analysis: AgentsMdAnalysis,

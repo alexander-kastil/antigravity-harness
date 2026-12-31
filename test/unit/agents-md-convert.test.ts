@@ -8,6 +8,7 @@ import {
   convertHarnessToAgentsMd,
   formatAgentsMdReport,
   inferNestedAgentsMd,
+  touchesExistingAgentsMd,
 } from '../../src/agents-md-convert';
 
 const temps: string[] = [];
@@ -114,4 +115,28 @@ test('convertHarnessToAgentsMd honors skip and append policies when AGENTS.md al
   const merged = fs.readFileSync(path.join(ws, 'AGENTS.md'), 'utf8');
   assert.match(merged, /Keep this section\./);
   assert.match(merged, /New instructions from GEMINI\.md\./);
+});
+
+test('touchesExistingAgentsMd is true whenever the selection rewrites an existing AGENTS.md', () => {
+  const root = makeTempDir();
+  const ws = path.join(root, 'demo');
+  const agyConfig = path.join(root, 'global-config');
+  fs.mkdirSync(path.join(ws, 'src'), { recursive: true });
+  writeFile(path.join(ws, '.agents', 'rules', 'web.md'), '---\ntrigger: glob\nglobs: src/**\n---\nWeb rules.\n');
+  writeFile(path.join(agyConfig, 'skills', 'release-check', 'SKILL.md'), '---\nname: release-check\n---\n');
+  const analyze = () => analyzeHarnessForAgentsMd(ws, { agyConfigDir: agyConfig, includeGlobal: true });
+  const touches = (kind: string) => {
+    const analysis = analyze();
+    return touchesExistingAgentsMd(analysis, analysis.items.filter(i => i.kind === kind));
+  };
+
+  assert.equal(touches('skill'), false);
+
+  writeFile(path.join(ws, 'AGENTS.md'), '# Handwritten\n');
+  assert.equal(touches('skill'), true);
+  assert.equal(touches('rule'), false);
+
+  // A workspace skill adds the skill index to the root file, even when only a nested rule is selected.
+  writeFile(path.join(ws, '.agents', 'skills', 'lint', 'SKILL.md'), '---\nname: lint\n---\n');
+  assert.equal(touches('rule'), true);
 });

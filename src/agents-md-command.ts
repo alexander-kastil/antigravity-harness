@@ -9,6 +9,7 @@ import {
   analyzeHarnessForAgentsMd,
   convertHarnessToAgentsMd,
   formatAgentsMdReport,
+  touchesExistingAgentsMd,
 } from './agents-md-convert';
 import { home } from './agy-paths';
 import { refreshAll } from './commands';
@@ -97,8 +98,7 @@ export async function convertToAgentsMd(onRefresh: () => void): Promise<void> {
   if (!selected.length) return;
 
   let existingAgentsMd: ExistingPolicy = 'overwrite';
-  const touchesExistingAgentsMd = selected.some(i => i.kind !== 'skill' && i.existsAtTarget);
-  if (touchesExistingAgentsMd) {
+  if (touchesExistingAgentsMd(analysis, selected)) {
     const mode = await vscode.window.showQuickPick(
       [
         { label: 'Append sections', description: 'Keep existing AGENTS.md content and append converted sections', policy: 'append' as ExistingPolicy },
